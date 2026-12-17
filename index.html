@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>하밍 스튜디오 · HAMING STUDIO</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <main class="studio-shell">
+    <!-- 상단 헤더 카드 -->
+    <header class="glass-card hero-card">
+      <div class="hero-top">
+        <div class="brand-badge">🌸</div>
+        <div class="brand-text">
+          <div class="brand-eyebrow">HAMING STUDIO</div>
+          <h1 class="brand-title">하밍 스튜디오</h1>
+        </div>
+        <div class="sync-pill" id="syncStatusPill" title="Firebase 실시간 연동 상태">
+          <span class="sync-dot"></span>
+          <span id="syncStatusText">로컬 모드</span>
+        </div>
+      </div>
+      <p class="hero-subtitle">하민영님의 1인 AI 오피스 · 라떼(피클)·뮤즈·클로드가 함께 일하고 있어요</p>
+      <div class="hero-meta-row">
+        <span class="live-chip">
+          <span class="dot green"></span>
+          근무 중 <strong id="totalMemberCount">4</strong>명 · 대표 하민영 + 실장 라떼 🧋
+        </span>
+      </div>
+    </header>
+
+    <!-- AI 비서 현황 카드 -->
+    <section class="glass-card status-card">
+      <div class="status-header">
+        <h2>AI 비서 <span id="aiCountText">3</span>명이 사무실에 있어요</h2>
+        <div class="status-actions">
+          <button class="btn-outline" id="openSyncModalBtn" type="button">🔗 AI 연동</button>
+          <button class="btn-outline accent" id="openInviteModalBtn" type="button">+ 새 AI 초대</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-value" id="kpiWorking">2/3</div>
+          <div class="kpi-label">일하는 중</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-value" id="kpiTodayTasks">8</div>
+          <div class="kpi-label">오늘 맡긴 일</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-value" id="kpiMyTurn">3</div>
+          <div class="kpi-label">내 차례</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-value" id="kpiMemoCount">0</div>
+          <div class="kpi-label">협업 메모</div>
+        </div>
+      </div>
+
+      <div class="agent-pills" id="agentPills"></div>
+    </section>
+
+    <!-- 탭 네비게이션 -->
+    <nav class="tab-bar" role="tablist" aria-label="스튜디오 구역">
+      <button class="tab-btn" data-tab="floorplan" type="button">전체 평면도</button>
+      <button class="tab-btn active" data-tab="chat" type="button">사내 채팅방</button>
+      <button class="tab-btn" data-tab="ceo" type="button">대표실</button>
+      <button class="tab-btn" data-tab="content" type="button">콘텐츠팀</button>
+      <button class="tab-btn" data-tab="events" type="button">이벤트·청약</button>
+      <button class="tab-btn" data-tab="life" type="button">아이들·살림</button>
+    </nav>
+
+    <!-- 탭 패널: 전체 평면도 -->
+    <section class="tab-panel" id="panel-floorplan" hidden>
+      <div class="glass-card panel-card">
+        <div class="panel-head">
+          <div>
+            <h3>🏢 하밍 스튜디오 전체 평면도</h3>
+            <p class="panel-sub">각 부서별 담당 AI와 진행 중인 업무를 한눈에 봐요</p>
+          </div>
+        </div>
+        <div class="floor-grid" id="floorGrid"></div>
+      </div>
+    </section>
+
+    <!-- 탭 패널: 사내 채팅방 -->
+    <section class="tab-panel active" id="panel-chat">
+      <div class="glass-card chat-card">
+        <div class="chat-room-header">
+          <div class="channel-icon">#</div>
+          <div>
+            <div class="channel-name">하밍-스튜디오</div>
+            <div class="channel-meta">부서원 <span id="channelMemberCount">4</span>명 · 실장 라떼 · 비서 뮤즈·클로드</div>
+          </div>
+        </div>
+
+        <div class="chat-feed" id="chatFeed"></div>
+
+        <div class="chat-composer">
+          <div class="sender-row" id="senderRow"></div>
+          <div class="quick-row">
+            <button class="quick-chip" type="button" data-quick="오늘 할 일 완료!">오늘 할 일 완료!</button>
+            <button class="quick-chip" type="button" data-quick="인수인계 확인했어요.">인수인계 확인</button>
+            <button class="quick-chip" type="button" data-quick="수고했어요 🌸">수고했어요 🌸</button>
+          </div>
+          <form class="input-row" id="chatForm">
+            <input
+              id="chatInput"
+              type="text"
+              placeholder="선택한 직원/대표님 이름으로 협업 메모를 남기세요"
+              autocomplete="off"
+            />
+            <button class="btn-send" type="submit">올리기</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 탭 패널: 대표실 -->
+    <section class="tab-panel" id="panel-ceo" hidden>
+      <div class="glass-card panel-card" id="dept-ceo"></div>
+    </section>
+
+    <!-- 탭 패널: 콘텐츠팀 -->
+    <section class="tab-panel" id="panel-content" hidden>
+      <div class="glass-card panel-card" id="dept-content"></div>
+    </section>
+
+    <!-- 탭 패널: 이벤트·청약 -->
+    <section class="tab-panel" id="panel-events" hidden>
+      <div class="glass-card panel-card" id="dept-events"></div>
+    </section>
+
+    <!-- 탭 패널: 아이들·살림 -->
+    <section class="tab-panel" id="panel-life" hidden>
+      <div class="glass-card panel-card" id="dept-life"></div>
+    </section>
+  </main>
+
+  <!-- 모달: Firebase AI 연동 설정 -->
+  <div class="modal-backdrop" id="syncModal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>🔗 Firebase 실시간 연동</h3>
+        <button class="modal-close" data-close="syncModal" type="button">✕</button>
+      </div>
+      <p class="modal-desc">
+        Firebase 콘솔에서 만든 웹 앱의 <code>firebaseConfig</code> JSON(또는 JS 객체)을 붙여 넣으면
+        뮤즈·클로드·라떼와 같은 실시간 방을 쓸 수 있어요.
+      </p>
+      <textarea
+        id="firebaseConfigInput"
+        rows="7"
+        placeholder='{"apiKey": "...", "authDomain": "...", "databaseURL": "https://...-default-rtdb.firebaseio.com", "projectId": "..."}'
+      ></textarea>
+      <div class="modal-hint" id="syncModalHint"></div>
+      <div class="modal-actions">
+        <button class="btn-outline" id="resetFirebaseBtn" type="button">로컬 모드로</button>
+        <button class="btn-send" id="saveFirebaseBtn" type="button">연결하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 모달: 새 AI 초대 -->
+  <div class="modal-backdrop" id="inviteModal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>✨ 새 AI 비서 초대</h3>
+        <button class="modal-close" data-close="inviteModal" type="button">✕</button>
+      </div>
+      <div class="form-stack">
+        <label>
+          <span>이름</span>
+          <input id="newAiName" type="text" placeholder="예: 제미나이 (Gemini)" />
+        </label>
+        <label>
+          <span>담당 구역</span>
+          <input id="newAiRole" type="text" placeholder="예: 웹소설 자료조사" />
+        </label>
+        <label>
+          <span>뱃지 글자 (1~2자)</span>
+          <input id="newAiBadge" type="text" maxlength="2" placeholder="예: 제" />
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-outline" data-close="inviteModal" type="button">취소</button>
+        <button class="btn-send" id="confirmInviteBtn" type="button">초대하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK (Compat v10) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
